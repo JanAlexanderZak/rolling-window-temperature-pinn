@@ -5,7 +5,6 @@ import plotly.graph_objects as go
 
 from scipy.interpolate import interp1d
 
-np.random.seed(6020)
 
 
 def lookup_table_method(
@@ -52,11 +51,12 @@ def benchmark(
     return np.mean(times), np.std(times)
 
 
-def compare_efficiency():
+def compare_efficiency(seed=6020):
     # Create test data
+    rng = np.random.default_rng(seed)
     measured_material_parameters = 50 + 0.1 * np.arange(1001)
     measured_temperature_range = np.arange(0, 1001, 1)
-    sampled_temperatures = np.random.uniform(0, 1000, 10000)
+    sampled_temperatures = rng.uniform(0, 1000, 10000)
     
     # * 1. Lookup Table
     lookup_time, lookup_std = benchmark(

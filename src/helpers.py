@@ -1,7 +1,6 @@
 import math
 import random
 
-random.seed(6020)
 
 
 def generate_mockup_loss(epoch, base_reduction_factor=1.0):

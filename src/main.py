@@ -1,3 +1,5 @@
+import random
+
 import plotly.graph_objects as go
 
 from helpers import generate_mockup_loss, DEFAULT_LAYOUT
@@ -6,6 +8,8 @@ from temperature_dependent_update import compare_efficiency
 
 
 if __name__ == "__main__":
+
+    random.seed(6020)
 
     # *
     # * Rolling window scheduler
