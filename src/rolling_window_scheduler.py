@@ -3,10 +3,11 @@ from collections import deque
 import torch
 
 
-class RollingReduceLROnPlateauRollingWindow(torch.optim.lr_scheduler.ReduceLROnPlateau):
-    """
-    Learning rate scheduler that reduces LR when a metric has stopped improving
-    within a rolling window, rather than globally.
+class RollingReduceLROnPlateauRollingWindow(
+    torch.optim.lr_scheduler.ReduceLROnPlateau,
+):
+    """Learning rate scheduler that reduces LR when a metric has stopped
+    improving within a rolling window, rather than globally.
 
     This scheduler extends PyTorch's ReduceLROnPlateau by maintaining a rolling
     window of recent metrics and comparing new metrics against the best value
@@ -17,8 +18,9 @@ class RollingReduceLROnPlateauRollingWindow(torch.optim.lr_scheduler.ReduceLROnP
 
     Args:
         optimizer (Optimizer): Wrapped optimizer.
-        mode (str, optional): One of 'min' or 'max'. In 'min' mode, lr will be
-            reduced when the quantity monitored has stopped decreasing. Default: 'min'.
+        mode (str, optional): One of 'min' or 'max'. In 'min' mode, lr will
+            be reduced when the quantity monitored has stopped decreasing.
+            Default: 'min'.
         factor (float, optional): Factor by which the learning rate will be
             reduced. new_lr = lr * factor. Default: 0.1.
         patience (int, optional): Number of epochs with no improvement after
@@ -30,21 +32,27 @@ class RollingReduceLROnPlateauRollingWindow(torch.optim.lr_scheduler.ReduceLROnP
         eps (float, optional): Minimal decay applied to lr. If the difference
             between new and old lr is smaller than eps, the update is ignored.
             Default: 1e-8.
-        rolling_window (int, optional): Size of the rolling window for tracking
-            recent metrics. The scheduler will compare against the best metric
-            within this window rather than the global best. Default: 10.
+        rolling_window (int, optional): Size of the rolling window for
+            tracking recent metrics. The scheduler will compare against
+            the best metric within this window rather than the global best.
+            Default: 10.
 
     Attributes:
         rolling_window (int): Size of the rolling window.
-        history (deque): Rolling window of recent metrics, limited to `rolling_window` size.
+        history (deque): Rolling window of recent metrics, limited to
+            `rolling_window` size.
         best (float): Best metric value within the current rolling window.
 
     Example:
-        >>> optimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)
+        >>> optimizer = torch.optim.SGD(
+        ...     model.parameters(), lr=0.1, momentum=0.9
+        ... )
         >>> scheduler = RollingReduceLROnPlateauRollingWindow(
-        ...     optimizer, mode='min', factor=0.5, patience=5, rolling_window=10
+        ...     optimizer, mode='min', factor=0.5, patience=5,
+        ...     rolling_window=10,
         ... )
     """
+
     def __init__(
         self,
         optimizer,
@@ -109,21 +117,24 @@ class RollingReduceLROnPlateauRollingWindow(torch.optim.lr_scheduler.ReduceLROnP
             new_lr = max(old_lr * self.factor, self.min_lrs[0])
             if old_lr > new_lr:
                 param_group['lr'] = new_lr
-                print(f"Reducing learning rate from {old_lr:.6f} to {new_lr:.6f}")
+                print(
+                    f"Reducing learning rate from "
+                    f"{old_lr:.6f} to {new_lr:.6f}"
+                )
 
 
 class MockupRollingReduceLROnPlateauRollingWindow:
-    """ The corresponding mockup for RollingReduceLROnPlateauRollingWindow.
-    """
+    """The corresponding mockup for RollingReduceLROnPlateauRollingWindow."""
+
     def __init__(
-            self,
-            initial_lr: float,
-            factor: float,
-            patience: int,
-            rolling_window: int,
-            threshold: float,
-            min_lr: float = 1e-6,
-        ):
+        self,
+        initial_lr: float,
+        factor: float,
+        patience: int,
+        rolling_window: int,
+        threshold: float,
+        min_lr: float = 1e-6,
+    ):
         self.lr = initial_lr
         self.factor = factor
         self.patience = patience
@@ -161,7 +172,10 @@ class MockupRollingReduceLROnPlateauRollingWindow:
             self.lr = max(self.lr * self.factor, self.min_lr)
             self.num_bad_epochs = 0
             self.reduction_epochs.append(epoch)
-            print(f"Epoch {epoch:3d}: reducing learning rate from {old_lr:.6f} to {self.lr:.6f}")
+            print(
+                f"Epoch {epoch:3d}: reducing learning rate "
+                f"from {old_lr:.6f} to {self.lr:.6f}"
+            )
             return True
 
         return False

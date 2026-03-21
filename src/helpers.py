@@ -2,11 +2,10 @@ import math
 import random
 
 
-
 def generate_mockup_loss(epoch, base_reduction_factor=1.0):
-    """Generate a single loss value for the given epoch with optional reduction factor"""
+    """Generate a single loss value for the given epoch with optional reduction factor."""
     func = 2.4 * math.exp(-epoch * 0.07) + 0.12
-    
+
     noise = random.gauss(0, 0.02)
 
     if epoch >= 25:
@@ -20,12 +19,12 @@ def generate_mockup_loss(epoch, base_reduction_factor=1.0):
 
 DEFAULT_LAYOUT = {
     'xaxis': {
-        'showline': True, 
+        'showline': True,
         'linewidth': 2,
         'linecolor': 'black',
         'mirror': 'ticks',
         'showgrid': True,
-        'gridwidth': 1, 
+        'gridwidth': 1,
         'gridcolor': 'gray',
         'tickformat': '.1f',
         'range': [0, None],
@@ -38,8 +37,7 @@ DEFAULT_LAYOUT = {
         'showgrid': True,
         'gridwidth': 1,
         'gridcolor': 'gray',
-        #'tickformat': '.1f',
         'range': [0, None],
     },
-    'plot_bgcolor': 'white'
+    'plot_bgcolor': 'white',
 }
